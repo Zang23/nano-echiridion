@@ -7,6 +7,57 @@ html, body {
     width: 100%;
     height: 100%;
 }
+
+/*abas*/
+
+.header {
+    height: 40px;
+    background: #202020;
+    display: flex;
+    align-items: end;
+}
+
+.abas {
+    display: flex;
+    gap: 4px;
+    padding: 0 8px;
+}
+
+.aba {
+    width: 180px;
+    height: 32px;
+    padding: 0 10px;
+    background: #303030;
+    color: #aaa;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.aba.ativa {
+    background: #404040;
+    color: white;
+}
+
+.fechar, .nova-aba {
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.fechar:hover, .nova-aba:hover {
+    background: #555;
+    color: white;
+}
+
+.nova-aba {
+    font-size: 20px;
+}
+
+/*resto*/
+
 .fundo{
     background-color: #171717;
     height: 100%;
@@ -15,12 +66,19 @@ html, body {
 
 }
 .container{
-    margin: 20px;
+    margin: 10px;
     width: 80%;
     height: fit-content;
     padding: 15px;
     border: 2px solid #353535;
     background-color: #232323;
+    border-radius: 7px;
+}
+.division{
+    margin: 10px;
+    width: 80%;
+    height: 30px;
+    padding: 15px;
     border-radius: 7px;
 }
 .objeto {
@@ -35,3 +93,5 @@ html, body {
         touch-action: none;
         user-select: none;
 }
+
+

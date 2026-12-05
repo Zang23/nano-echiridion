@@ -1,18 +1,19 @@
-const objetos = document.getElementsByClassName("objeto");
 
-const containers = Array.from(
-    document.getElementsByClassName("container")
-);
+const objetos = document.getElementsByClassName("objeto");
 
 let arrastando = false;
 let offsetX, offsetY;
+
 let containerAtivo = null;
+let divisionAtiva = null;
 let objetoAtivo = null;
 
 function configurarObjeto(objeto) {
 
     // Inicia o arraste
     objeto.addEventListener("pointerdown", (e) => {
+        if (arrastando) return;
+
         arrastando = true;
         objetoAtivo = objeto;
 
@@ -36,14 +37,16 @@ function configurarObjeto(objeto) {
         objeto.style.left = (e.clientX + window.scrollX - offsetX) + "px";
         objeto.style.top = (e.clientY + window.scrollY - offsetY) + "px";
 
+        // Ignora o próprio objeto na detecção
         objeto.style.pointerEvents = "none";
 
         const elemento = document.elementFromPoint(e.clientX, e.clientY);
+
         const novoContainer = elemento?.closest(".container");
+        const novaDivision = elemento?.closest(".division");
 
         objeto.style.pointerEvents = "auto";
 
-        // Restaura o container anterior
         // Restaura o container anterior
         if (containerAtivo && containerAtivo !== novoContainer) {
             containerAtivo.style.height = "auto";
@@ -51,27 +54,94 @@ function configurarObjeto(objeto) {
         }
 
         // Expande o novo container
-        if (novoContainer && containers.includes(novoContainer)) {
+        if (novoContainer) {
             novoContainer.style.height = "auto";
             novoContainer.style.minHeight = objeto.offsetHeight + "px";
+
             containerAtivo = novoContainer;
         } else {
             containerAtivo = null;
+        }
+
+        // Restaura a division anterior
+        if (divisionAtiva && divisionAtiva !== novaDivision) {
+            divisionAtiva.style.height = "";
+            divisionAtiva.style.backgroundColor = "";
+            divisionAtiva.style.border = "";
+        }
+
+        // Expande e destaca a nova division
+        if (novaDivision) {
+
+            const section = novaDivision.closest(".section");
+
+            // Usa o container se existir.
+            // Caso contrário, usa a própria section.
+            const referencia = section.querySelector(".container") || section;
+
+            novaDivision.style.height = (referencia.offsetHeight * 0.3) + "px";
+            novaDivision.style.backgroundColor = "rgba(0, 255, 0, 0.15)";
+            novaDivision.style.border = "2px solid green";
+
+            divisionAtiva = novaDivision;
+
+        } else {
+            divisionAtiva = null;
         }
     });
 
     // Finaliza o arraste
     function finalizarArraste() {
-        if (objetoAtivo === null) return;
+        if (objetoAtivo !== objeto) return;
 
         arrastando = false;
 
-        if (containerAtivo) {
+        // Guarda o container de origem antes de mover
+        const containerOrigem = objetoAtivo.closest(".container");
+
+        // Soltou sobre uma division
+        if (divisionAtiva) {
+
+            const sectionAtual = divisionAtiva.closest(".section");
+
+            const novaSection = newSection();
+
+            sectionAtual.after(novaSection);
+
+            novaSection.querySelector(".container").appendChild(objetoAtivo);
+
+        }
+
+        // Soltou sobre um container
+        else if (containerAtivo) {
+
             containerAtivo.appendChild(objetoAtivo);
+
+        }
+
+        // Remove a division de origem se ficou vazio
+        if (
+            containerOrigem &&
+            containerOrigem.childElementCount === 0
+        ) {
+            containerOrigem.closest(".section").remove();
+        }
+
+        // Restaura o container de destino
+        if (containerAtivo) {
             containerAtivo.style.height = "auto";
             containerAtivo.style.minHeight = "";
-            containerAtivo = null;
         }
+
+        // Restaura a division
+        if (divisionAtiva) {
+            divisionAtiva.style.height = "";
+            divisionAtiva.style.backgroundColor = "";
+            divisionAtiva.style.border = "";
+        }
+
+        containerAtivo = null;
+        divisionAtiva = null;
 
         objetoAtivo.style.position = "relative";
         objetoAtivo.style.left = "";
@@ -88,17 +158,48 @@ function configurarObjeto(objeto) {
 
 // Configura os objetos existentes
 function configurarTodos() {
+  //  if (!objetos || objetos.length === 0) newObjeto();
+
     Array.from(objetos).forEach(configurarObjeto);
 }
 
+
+// Cria uma nova section
+function newSection() {
+
+    const section = document.createElement("div");
+    section.classList.add("section");
+
+    const container = document.createElement("div");
+    container.classList.add("container");
+
+    const division = document.createElement("div");
+    division.classList.add("division");
+
+    section.appendChild(container);
+    section.appendChild(division);
+
+    return section;
+}
+
+// Configura objetos iniciais
 configurarTodos();
 
 // Cria novos objetos
-function novo() {
+function newObjeto() {
+
     const div = document.createElement("div");
     div.classList.add("objeto");
 
-    containers[0].appendChild(div);
+    // Procura qualquer container existente
+    const primeiroContainer = document.querySelector(".container");
+
+    if (!primeiroContainer) {
+        console.error("Nenhum container encontrado.");
+        return;
+    }
+
+    primeiroContainer.appendChild(div);
 
     configurarObjeto(div);
 }
