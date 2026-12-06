@@ -3,7 +3,7 @@
 Projeto de TCC da FATEC Zona Leste.
 
 ## Tecnologias
-- Java 17
+- Java 21
 - Spring Boot
 - Maven
 - Spring Data MongoDB
