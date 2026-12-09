@@ -186,10 +186,17 @@ function newSection() {
 configurarTodos();
 
 // Cria novos objetos
-function newObjeto() {
-
+function newObjeto(tipo) {
     const div = document.createElement("div");
-    div.classList.add("objeto");
+    div.classList.add("objeto", tipo);
+    div.dataset.tipo = tipo;
+    div.dataset.id = crypto.randomUUID();
+
+    const campo = document.createElement("input");
+    campo.classList.add("campo", tipo);
+    campo.setAttribute("type", "text");
+
+    div.appendChild(campo);
 
     // Procura qualquer container existente
     const primeiroContainer = document.querySelector(".container");
@@ -202,4 +209,34 @@ function newObjeto() {
     primeiroContainer.appendChild(div);
 
     configurarObjeto(div);
+    fecharPopup();
+}
+
+function salvarDashboard() {
+    const objetos = document.querySelectorAll(".objeto");
+
+    const dados = Array.from(objetos).map(objeto => ({
+        id: objeto.dataset.id,
+        tipo: objeto.dataset.tipo,
+        valor: objeto.querySelector("input")?.value
+    }));
+
+    console.log(dados);
+    console.log(JSON.stringify(dados, null, 4));
+
+    fetch("/dashboard/salvar", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(dados)
+    });
+}
+
+function abrirPopup() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+function fecharPopup() {
+    document.getElementById("popup").style.display = "none";
 }
