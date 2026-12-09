@@ -2,7 +2,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <link rel="stylesheet" href="/css/style.css"/>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./css/style.css"/>
 </head>
 <body>
 <header class="header">
@@ -25,12 +26,24 @@
             </div>
             <div class="division"></div>
         </div>
-        <button onclick="newObjeto()">novo +</button>
+        <div class="popup" id="popup">
+            <div class="menu">
+                <button onclick="newObjeto('status')">Status</button>
+                <button onclick="newObjeto('valor')">Valor</button>
+                <button onclick="newObjeto('calc')">Valor dependente (calc)</button>
+                <button onclick="newObjeto('vida')">Vida</button>
+                <button onclick="fecharPopup()">Fechar</button>
+            </div>
+        </div>
+
+        <button onclick="abrirPopup()">Abrir menu</button>
+        <button onclick="salvarDashboard()">Salvar</button>
+        <!-- <button onclick="newObjeto()">novo +</button> -->
     </div>
 
 
-    <script src="/js/script.js"></script>
-    <script src="/js/abas.js"></script>
+    <script src="./js/script.js"></script>
+    <script src="./js/abas.js"></script>
 
 </body>
 </html>

@@ -56,7 +56,41 @@ html, body {
     font-size: 20px;
 }
 
+/*menu*/
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.menu {
+    background: #333;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 250px;
+}
+
+.menu button {
+    padding: 12px;
+    cursor: pointer;
+}
+
 /*resto*/
+
+.status{
+    background-image: url("../icons/ContainerStatus.png") !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
 .fundo{
     background-color: #171717;
@@ -73,6 +107,10 @@ html, body {
     border: 2px solid #353535;
     background-color: #232323;
     border-radius: 7px;
+    display: flex;
+    flex-direction: row;
+
+    justify-content: space-evenly;
 }
 .division{
     margin: 10px;
@@ -81,17 +119,26 @@ html, body {
     padding: 15px;
     border-radius: 7px;
 }
-.objeto {
+.objeto, .status {
         width: 100px;
-        height: 100px;
-        background: royalblue;
+        min-height: 100px;
+        height: fit-content;
+        background-color: #171717;
         border-radius: 10px;
-
-
-
+        margin: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         cursor: grab;
         touch-action: none;
         user-select: none;
+}
+.campo{
+    appearance: none;
+    outline: none;
+    background: transparent;
+    width: 70%;
+    text-align: center;
 }
 
 
