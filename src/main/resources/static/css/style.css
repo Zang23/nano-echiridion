@@ -85,7 +85,7 @@ html, body {
 
 /*resto*/
 
-.status{
+.objeto.status{
     background-image: url("../icons/ContainerStatus.png") !important;
     background-size: cover;
     background-position: center;
@@ -119,19 +119,31 @@ html, body {
     padding: 15px;
     border-radius: 7px;
 }
-.objeto, .status {
-        width: 100px;
+.objeto-grupo {
+        width: fit-content;
         min-height: 100px;
         height: fit-content;
         background-color: #171717;
         border-radius: 10px;
         margin: 5px;
         display: flex;
+        flex-direction: row;
         justify-content: center;
         align-items: center;
         cursor: grab;
         touch-action: none;
         user-select: none;
+        position: relative;
+        z-index: 1;
+}
+.objeto {
+    width: 100px;
+    min-height: 100px;
+    height: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
 }
 .campo{
     appearance: none;
@@ -139,6 +151,29 @@ html, body {
     background: transparent;
     width: 70%;
     text-align: center;
+}
+
+.objeto-grupo:hover{
+    border: 5px double #ce3232;
+}
+
+.objeto-grupo:hover .delete{
+    display: flex;
+}
+
+.delete{
+    height: 25px;
+    width: 25px;
+    background-color: #ce3232;
+    background-image: url("../icons/trashbin.png") !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 0;
 }
 
 

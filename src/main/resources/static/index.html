@@ -28,10 +28,20 @@
         </div>
         <div class="popup" id="popup">
             <div class="menu">
-                <button onclick="newObjeto('status')">Status</button>
-                <button onclick="newObjeto('valor')">Valor</button>
-                <button onclick="newObjeto('calc')">Valor dependente (calc)</button>
-                <button onclick="newObjeto('vida')">Vida</button>
+                <div>
+                    <span>Quantidade:</span>
+                    <input type="number" value="1">
+                </div>
+
+                <br><br>
+
+                <button onclick="newObjeto('status', this)">Status</button>
+                <button onclick="newObjeto('valor', this)">Valor</button>
+                <button onclick="newObjeto('calc', this)">Valor dependente (calc)</button>
+                <button onclick="newObjeto('vida', this)">Vida</button>
+
+                <br><br>
+
                 <button onclick="fecharPopup()">Fechar</button>
             </div>
         </div>
