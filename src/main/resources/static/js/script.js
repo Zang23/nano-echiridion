@@ -12,6 +12,9 @@ function configurarObjeto(objeto) {
 
     // Inicia o arraste
     objeto.addEventListener("pointerdown", (e) => {
+
+        if (e.target.closest("button, input")) return;
+
         if (arrastando) return;
 
         arrastando = true;
@@ -32,6 +35,7 @@ function configurarObjeto(objeto) {
 
     // Movimentação
     objeto.addEventListener("pointermove", (e) => {
+
         if (!arrastando || objetoAtivo !== objeto) return;
 
         objeto.style.left = (e.clientX + window.scrollX - offsetX) + "px";
@@ -186,17 +190,20 @@ function newSection() {
 configurarTodos();
 
 // Cria novos objetos
-function newObjeto(tipo) {
-    const div = document.createElement("div");
-    div.classList.add("objeto", tipo);
-    div.dataset.tipo = tipo;
-    div.dataset.id = crypto.randomUUID();
+function newObjeto(tipo, botao) {
 
-    const campo = document.createElement("input");
-    campo.classList.add("campo", tipo);
-    campo.setAttribute("type", "text");
+    const valor = botao.parentElement.querySelector('input[type="number"]').value;
 
-    div.appendChild(campo);
+    let div = document.createElement("div");
+    div.classList.add("objeto-grupo");
+
+        for (let i = 0; i < valor; i++) {
+            div.appendChild(newCampo(tipo));
+        }
+
+    div.appendChild(newObjetoOptions());
+
+
 
     // Procura qualquer container existente
     const primeiroContainer = document.querySelector(".container");
@@ -206,20 +213,61 @@ function newObjeto(tipo) {
         return;
     }
 
+
+
     primeiroContainer.appendChild(div);
 
     configurarObjeto(div);
     fecharPopup();
 }
 
+function newCampo(tipo){
+    let div = document.createElement("div");
+    div.classList.add("objeto", tipo);
+    div.dataset.tipo = tipo;
+    div.dataset.id = crypto.randomUUID();
+
+    const campo = document.createElement("input");
+    campo.classList.add("campo", tipo);
+    campo.setAttribute("type", "text");
+    div.appendChild(campo);
+
+    return div;
+}
+
+function newObjetoOptions(){
+    const options = document.createElement("div");
+    options.classList.add("container-options");
+
+    const deletar = document.createElement("button");
+    deletar.classList.add("button", "delete");
+    deletar.setAttribute("onclick", "this.parentElement.parentElement.remove()");
+
+    options.appendChild(deletar);
+
+    return options;
+}
+
+
 function salvarDashboard() {
     const objetos = document.querySelectorAll(".objeto");
+    const grupos = new Map();
 
-    const dados = Array.from(objetos).map(objeto => ({
-        id: objeto.dataset.id,
-        tipo: objeto.dataset.tipo,
-        valor: objeto.querySelector("input")?.value
-    }));
+    objetos.forEach(objeto => {
+        const pai = objeto.parentElement;
+
+        if (!grupos.has(pai)) {
+            grupos.set(pai, []);
+        }
+
+        grupos.get(pai).push({
+            id: objeto.dataset.id,
+            tipo: objeto.dataset.tipo,
+            valor: objeto.querySelector("input")?.value
+        });
+    });
+
+    const dados = Array.from(grupos.values());
 
     console.log(dados);
     console.log(JSON.stringify(dados, null, 4));
