@@ -8,7 +8,7 @@ function criarAba() {
     const aba = document.createElement("div");
     aba.classList.add("aba", "ativa");
     aba.innerHTML = `
-    <span>Aba ${++contador}</span>
+    <span>${++contador}</span>
     <button class="fechar">×</button>
     `;
 
