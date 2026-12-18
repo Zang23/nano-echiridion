@@ -1,15 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="./css/style.css"/>
-</head>
+<head th:replace="~{fragmentos/head :: head('Ficha')}"></head>
 <body>
 <header class="header">
     <div class="abas">
         <div class="aba ativa">
-            <span>Aba 1</span>
+            <span>1</span>
             <button class="fechar">×</button>
         </div>
 
@@ -26,24 +23,8 @@
             </div>
             <div class="division"></div>
         </div>
-        <div class="popup" id="popup">
-            <div class="menu">
-                <div>
-                    <span>Quantidade:</span>
-                    <input type="number" value="1">
-                </div>
+        <div th:replace="~{fragmentos/popup :: popup}">
 
-                <br><br>
-
-                <button onclick="newObjeto('status', this)">Status</button>
-                <button onclick="newObjeto('valor', this)">Valor</button>
-                <button onclick="newObjeto('calc', this)">Valor dependente (calc)</button>
-                <button onclick="newObjeto('vida', this)">Vida</button>
-
-                <br><br>
-
-                <button onclick="fecharPopup()">Fechar</button>
-            </div>
         </div>
 
         <button onclick="abrirPopup()">Abrir menu</button>

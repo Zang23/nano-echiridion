@@ -1,0 +1,48 @@
+.header {
+    height: 40px;
+    background: #202020;
+    display: flex;
+    align-items: end;
+}
+
+.abas {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+.aba {
+    width: 50px;
+    height: 32px;
+    padding: 10px;
+    background: #030303;
+    color: #aaa;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.aba.ativa {
+    background: #171717;
+    color: white;
+}
+
+.fechar, .nova-aba {
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.fechar:hover, .nova-aba:hover {
+    background: #555;
+    color: white;
+}
+
+.nova-aba {
+    font-size: 20px;
+}

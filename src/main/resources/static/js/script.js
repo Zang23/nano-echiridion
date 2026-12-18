@@ -162,7 +162,7 @@ function configurarObjeto(objeto) {
 
 // Configura os objetos existentes
 function configurarTodos() {
-  //  if (!objetos || objetos.length === 0) newObjeto();
+    //  if (!objetos || objetos.length === 0) newObjeto();
 
     Array.from(objetos).forEach(configurarObjeto);
 }
@@ -192,33 +192,43 @@ configurarTodos();
 // Cria novos objetos
 function newObjeto(tipo, botao) {
 
+    let valorContainer = botao.parentElement.querySelector('input[type="number"]');
     const valor = botao.parentElement.querySelector('input[type="number"]').value;
+    const group = botao.parentElement.querySelector('input[type="checkbox"]').checked;
+
 
     let div = document.createElement("div");
     div.classList.add("objeto-grupo");
 
-        for (let i = 0; i < valor; i++) {
-            div.appendChild(newCampo(tipo));
-        }
+    for (let i = 0; i < valor; i++) {
+        div.appendChild(newCampo(tipo));
+    }
 
+    if(!group){
+        Array.from(div.children).forEach(filho => {
+            let divFilho = document.createElement("div");
+            divFilho.classList.add("objeto-grupo");
+            divFilho.appendChild(filho);
+            addLogicaDiv(divFilho);
+        });
+    }else{
+        addLogicaDiv(div);
+    }
+
+    valorContainer.value = 1;
+    fecharPopup();
+}
+
+function addLogicaDiv(div) {
     div.appendChild(newObjetoOptions());
-
-
-
-    // Procura qualquer container existente
     const primeiroContainer = document.querySelector(".container");
 
     if (!primeiroContainer) {
         console.error("Nenhum container encontrado.");
         return;
     }
-
-
-
     primeiroContainer.appendChild(div);
-
     configurarObjeto(div);
-    fecharPopup();
 }
 
 function newCampo(tipo){
