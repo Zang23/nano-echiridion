@@ -3,15 +3,8 @@
 <html lang="pt-BR">
 <head th:replace="~{fragmentos/head :: head('Ficha')}"></head>
 <body>
-<header class="header">
-    <div class="abas">
-        <div class="aba ativa">
-            <span>1</span>
-            <button class="fechar">×</button>
-        </div>
+<header class="header top">
 
-        <button class="nova-aba">+</button>
-    </div>
 </header>
     <div class="fundo">
     <div class="section">
@@ -32,6 +25,8 @@
         <!-- <button onclick="newObjeto()">novo +</button> -->
     </div>
 
+
+    <nav th:replace="~{fragmentos/abas :: abas}"></nav>
 
     <script src="./js/script.js"></script>
     <script src="./js/abas.js"></script>
