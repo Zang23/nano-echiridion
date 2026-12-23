@@ -2,7 +2,19 @@
     height: 40px;
     background: #202020;
     display: flex;
-    align-items: end;
+
+    position: fixed;
+    left: 0;
+    right: 0;
+}
+
+.header.top{
+    top: 0;
+}
+
+.header.bottom{
+    bottom: 0;
+    align-items: baseline;
 }
 
 .abas {
@@ -13,14 +25,13 @@
     width: 100%;
     justify-content: center;
 }
-
 .aba {
+    height: 38px;
     width: 50px;
-    height: 32px;
     padding: 10px;
-    background: #030303;
-    color: #aaa;
-    border-radius: 8px 8px 0 0;
+    background: #232323;
+    color: #000;
+    border-radius: 0 0 8px 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -32,10 +43,15 @@
 }
 
 .fechar, .nova-aba {
+    height: 1em;
+    width: 1em;
     border: 0;
     background: transparent;
     color: #aaa;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .fechar:hover, .nova-aba:hover {
